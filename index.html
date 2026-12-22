@@ -23,7 +23,7 @@ function predict(){
  const d=new Date($('date').value+'T12:00:00');
  if(Number.isNaN(d.getTime()))return;
  const dayOfYear=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
- const yr=d.getFullYear()-2018, month=d.getMonth()+1, weekday=(d.getDay()+6)%7;
+ const yr=d.getFullYear()-2018, month=d.getMonth()+1, weekday=d.getDay();
  const season=month<=3?1:month<=6?2:month<=9?3:4;
  const values={'day_of_year':dayOfYear,'yr':yr,'mnth':month,'holiday':0,'workingday':Number($('daytype').value),'temp':Number($('temp').value),'atemp':Number($('atemp').value),'hum':Number($('hum').value),'windspeed':Number($('wind').value)};
  let z=model.coefficients.slice(0,model.numeric_features.length).reduce((s,c,i)=>s+c*((values[model.numeric_features[i]]-model.means[i])/model.scales[i]),0)+model.intercept;
